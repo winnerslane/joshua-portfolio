@@ -1,0 +1,264 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:root {
+  --bg: #111111;
+  --card: #1c1c1c;
+  --text: #ffffff;
+  --muted: #b3b3b3;
+  --accent: #38bdf7;
+  --accent-dark: #0284c7;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+/* HEADER + MENU */
+header {
+  background: rgba(17, 17, 17, 0.9);
+  padding: 15px 20px;
+  position: sticky;
+  top: 0;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover{
+  color: var(--accent);
+}
+
+/* HERO */
+#hero {
+  text-align: center;
+  padding: 120px 20px;
+}
+
+#hero h1 {
+  font-size: 48px;
+}
+
+.hero-photo {
+  width: 260px;
+  max-width: 85%;
+  height: auto;
+  border-radius: 20px;
+  border: 3px solid var(--accent);
+  background: #ffffff;
+  padding: 10px;
+  margin-bottom: 20px;
+}
+
+#text-color {
+  color: var(--accent);
+}
+
+#contact a {
+  color: var(--accent);
+}
+
+#contact ul {
+  list-style: none;
+}
+
+/* BUTTONS */
+.buttons a {
+  display: inline-block;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 10px 20px;
+  margin: 10px 5px;
+  text-decoration: none;
+  border-radius: 999px;
+}
+
+.buttons a:hover{
+  background: var(--accent-dark);
+}
+
+/* SECTIONS + CARDS */
+section {
+  padding: 60px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  scroll-margin-top: 80px;
+}
+
+section > p {
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.cards article {
+  background: var(--card);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.cards article p {
+  margin-bottom: 12px;
+}
+
+.cards article h3 {
+  margin-bottom: 10px;
+}
+
+.entry-number {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* FORM */
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0 15px;
+  background: #222222;
+  color: #ffffff;
+  border: 1px solid #444444;
+  border-radius: 6px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+button {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+#form-message {
+  color: var(--accent);
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  background: #000000;
+  color: var(--muted);
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+#menu-toggle {
+  display: none;
+}
+
+.menu-btn {
+  display: none;
+}
+
+.close-btn {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .menu-btn {
+    display: inline-block;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 8px 16px;
+    background: var(--accent);
+    border-radius: 999px;
+    font-size: 14px;
+  }
+
+  .close-btn {
+    display: block;
+    text-align: right;
+    cursor: pointer;
+    font-size: 22px;
+    padding: 0 0 10px;
+    color: var(--text);
+  }
+
+  nav ul {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 15px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    background: #000000;
+    padding: 20px 25px 25px;
+    margin: 0;
+    transform: translateX(-110%);
+    transition: transform 0.3s ease;
+    z-index: 100;
+    box-shadow: 5px 0 20px rgba(0,0,0,0.5);
+  }
+
+  #menu-toggle:checked + .menu-btn +ul {
+    transform: translateX(0);
+  }
+
+  #hero h1 {
+    font-size: 36px;
+  }
+
+  #hero {
+    padding: 100px 15px;
+  }
+
+  #hero .buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  #hero .buttons a {
+    width: 85%;
+    max-width: 280px;
+    margin: 0;
+    text-align: center;
+  }
+}
